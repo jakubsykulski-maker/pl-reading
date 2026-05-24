@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Polish Reading Plan</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Mono:wght@400;500&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --red: #D62828;
+    --cream: #F5F0E8;
+    --dark: #1A1A1A;
+    --mid: #3D3D3D;
+    --accent: #E8A020;
+    --light-red: #F5DADA;
+    --border: #D0C8B8;
+  }
+
+  body {
+    background: var(--cream);
+    color: var(--dark);
+    font-family: 'Lora', serif;
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  header {
+    background: var(--dark);
+    color: var(--cream);
+    padding: 3rem 2rem 2.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  header::before {
+    content: 'PL';
+    position: absolute;
+    right: -1rem;
+    top: -1.5rem;
+    font-family: 'Syne', sans-serif;
+    font-size: 12rem;
+    font-weight: 800;
+    color: rgba(214,40,40,0.15);
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .flag-bar {
+    display: flex;
+    gap: 0.4rem;
+    margin-bottom: 1.5rem;
+  }
+  .flag-bar span {
+    display: inline-block;
+    width: 2.5rem;
+    height: 0.35rem;
+    border-radius: 2px;
+  }
+  .flag-bar .w { background: white; }
+  .flag-bar .r { background: var(--red); }
+
+  header h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2rem, 6vw, 3.5rem);
+    font-weight: 800;
+    line-height: 1.05;
+    margin-bottom: 0.6rem;
+  }
+  header h1 span { color: var(--red); }
+
+  header p {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.8rem;
+    color: rgba(245,240,232,0.6);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* SUMMARY BAR */
+  .summary {
+    background: var(--red);
+    color: white;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    text-align: center;
+  }
+  .summary-item {
+    padding: 1.2rem 0.8rem;
+    border-right: 1px solid rgba(255,255,255,0.2);
+  }
+  .summary-item:last-child { border-right: none; }
+  .summary-item .num {
+    font-family: 'Syne', sans-serif;
+    font-size: 2rem;
+    font-weight: 800;
+    line-height: 1;
+    display: block;
+  }
+  .summary-item .label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    opacity: 0.85;
+    margin-top: 0.25rem;
+    display: block;
+  }
+
+  /* MAIN */
+  main {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem 4rem;
+  }
+
+  /* PHILOSOPHY BOX */
+  .philosophy {
+    border: 1.5px solid var(--border);
+    border-left: 4px solid var(--red);
+    background: white;
+    padding: 1.4rem 1.6rem;
+    margin-bottom: 2.5rem;
+    border-radius: 0 6px 6px 0;
+  }
+  .philosophy h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--red);
+    margin-bottom: 0.6rem;
+  }
+  .philosophy p {
+    font-size: 0.95rem;
+    line-height: 1.75;
+    color: var(--mid);
+  }
+  .philosophy strong { color: var(--dark); }
+
+  /* PHASES */
+  .phase {
+    margin-bottom: 2.5rem;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    background: white;
+  }
+
+  .phase-header {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.2rem 1.5rem;
+    background: var(--dark);
+    color: white;
+    cursor: pointer;
+  }
+
+  .phase-number {
+    font-family: 'Syne', sans-serif;
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--red);
+    line-height: 1;
+    width: 2.5rem;
+    text-align: center;
+  }
+
+  .phase-title h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+  }
+  .phase-title .meta {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    color: rgba(245,240,232,0.55);
+    letter-spacing: 0.06em;
+    margin-top: 0.15rem;
+  }
+
+  .phase-badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    background: var(--accent);
+    color: var(--dark);
+    padding: 0.25rem 0.6rem;
+    border-radius: 3px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .phase-body {
+    padding: 1.5rem;
+  }
+
+  /* DAILY SCHEDULE */
+  .schedule-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--red);
+    margin-bottom: 0.7rem;
+  }
+
+  .day-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 0.8rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .day-block {
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .day-block .day-name {
+    background: var(--dark);
+    color: var(--cream);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 0.35rem 0.7rem;
+  }
+  .day-block ul {
+    list-style: none;
+    padding: 0.5rem 0.7rem 0.6rem;
+  }
+  .day-block li {
+    font-size: 0.82rem;
+    color: var(--mid);
+    padding: 0.2rem 0;
+    display: flex;
+    gap: 0.5rem;
+    align-items: flex-start;
+    line-height: 1.4;
+  }
+  .day-block li::before {
+    content: '→';
+    color: var(--red);
+    font-size: 0.7rem;
+    margin-top: 0.1rem;
+    flex-shrink: 0;
+  }
+
+  /* SOUND TABLE */
+  .sounds-intro {
+    font-size: 0.88rem;
+    color: var(--mid);
+    line-height: 1.7;
+    margin-bottom: 1rem;
+  }
+
+  .sound-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.83rem;
+    margin-bottom: 1.5rem;
+  }
+  .sound-table thead tr {
+    background: var(--dark);
+    color: white;
+  }
+  .sound-table th {
+    padding: 0.55rem 0.8rem;
+    text-align: left;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 500;
+  }
+  .sound-table td {
+    padding: 0.55rem 0.8rem;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  .sound-table tbody tr:last-child td { border-bottom: none; }
+  .sound-table tbody tr:nth-child(even) { background: var(--cream); }
+
+  .letter {
+    font-family: 'DM Mono', monospace;
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--red);
+    white-space: nowrap;
+  }
+  .difficulty {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-right: 2px;
+  }
+  .d1 { background: #4CAF50; }
+  .d2 { background: var(--accent); }
+  .d3 { background: var(--red); }
+
+  /* RESOURCES */
+  .resources {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 0.8rem;
+    margin-bottom: 1.5rem;
+  }
+  .resource-card {
+    border: 1.5px solid var(--border);
+    border-radius: 6px;
+    padding: 1rem;
+  }
+  .resource-card .r-icon {
+    font-size: 1.4rem;
+    margin-bottom: 0.4rem;
+  }
+  .resource-card h4 {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin-bottom: 0.2rem;
+  }
+  .resource-card p {
+    font-size: 0.75rem;
+    color: var(--mid);
+    line-height: 1.5;
+  }
+  .resource-card .tag {
+    display: inline-block;
+    background: var(--light-red);
+    color: var(--red);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    padding: 0.15rem 0.4rem;
+    border-radius: 2px;
+    margin-top: 0.4rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  /* TIPS */
+  .tips {
+    background: var(--light-red);
+    border: 1.5px solid #E8B8B8;
+    border-radius: 6px;
+    padding: 1.2rem 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+  .tips h4 {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--red);
+    margin-bottom: 0.7rem;
+  }
+  .tips ul { list-style: none; }
+  .tips li {
+    font-size: 0.85rem;
+    color: var(--mid);
+    padding: 0.25rem 0;
+    padding-left: 1.2rem;
+    position: relative;
+    line-height: 1.5;
+  }
+  .tips li::before {
+    content: '✦';
+    position: absolute;
+    left: 0;
+    color: var(--red);
+    font-size: 0.6rem;
+    top: 0.35rem;
+  }
+
+  /* MILESTONE */
+  .milestone {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background: var(--dark);
+    color: white;
+    padding: 1rem 1.4rem;
+    border-radius: 6px;
+    margin-top: 1.2rem;
+  }
+  .milestone .m-icon { font-size: 1.5rem; flex-shrink: 0; }
+  .milestone p {
+    font-size: 0.83rem;
+    line-height: 1.5;
+  }
+  .milestone strong {
+    font-family: 'Syne', sans-serif;
+    display: block;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    margin-bottom: 0.2rem;
+  }
+
+  /* DIVIDER */
+  .section-divider {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--red);
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 0.4rem;
+    margin-bottom: 1rem;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--dark);
+    color: rgba(245,240,232,0.45);
+    text-align: center;
+    padding: 1.5rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  footer span { color: var(--red); }
+
+  @media (max-width: 600px) {
+    .phase-header { grid-template-columns: auto 1fr; }
+    .phase-badge { display: none; }
+    .summary-item .num { font-size: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="flag-bar">
+    <span class="w"></span><span class="w"></span><span class="w"></span>
+    <span class="r"></span><span class="r"></span><span class="r"></span>
+  </div>
+  <h1>Learn to Read<br><span>Polish Aloud</span></h1>
+  <p>A 4-week plan · Italian + English speaker · Reading fluency only</p>
+</header>
+
+<div class="summary">
+  <div class="summary-item"><span class="num">4</span><span class="label">Weeks</span></div>
+  <div class="summary-item"><span class="num">15</span><span class="label">Min / day</span></div>
+  <div class="summary-item"><span class="num">10</span><span class="label">Core sounds</span></div>
+  <div class="summary-item"><span class="num">0</span><span class="label">Grammar needed</span></div>
+</div>
+
+<main>
+
+  <div class="philosophy">
+    <h2>The Strategy</h2>
+    <p>Polish spelling is <strong>highly consistent</strong> — unlike English or French. Every letter combination always sounds the same. Your goal is not to understand Polish, but to <strong>decode its sound rules</strong> and apply them mechanically. Think of it like learning to read music notation: you don't need to know what the song means to play it correctly. For an Italian, the good news is that Polish vowels are pure and clear — just like in Italian. The challenge is the consonant clusters.</p>
+  </div>
+
+  <!-- PHASE 1 -->
+  <div class="phase">
+    <div class="phase-header">
+      <div class="phase-number">1</div>
+      <div class="phase-title">
+        <h3>The Alphabet & Core Rules</h3>
+        <div class="meta">Week 1 · Days 1–7</div>
+      </div>
+      <div class="phase-badge">Foundation</div>
+    </div>
+    <div class="phase-body">
+
+      <div class="section-divider">New Sounds to Master</div>
+      <p class="sounds-intro">Polish uses 32 letters. You already know 26 from English. Focus only on what's new or different. The table below is your Week 1 cheat sheet — print it out.</p>
+
+      <table class="sound-table">
+        <thead>
+          <tr>
+            <th>Letter(s)</th>
+            <th>Sounds like</th>
+            <th>Memory trick for Italians</th>
+            <th>Difficulty</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="letter">ł</td>
+            <td>English "W" in "wood"</td>
+            <td>Think of English, not Italian! "Łódź" = "wooTCH"</td>
+            <td><span class="difficulty d2"></span> Medium</td>
+          </tr>
+          <tr>
+            <td class="letter">w</td>
+            <td>Italian "V"</td>
+            <td>"Warszawa" → starts like "Var-shava"</td>
+            <td><span class="difficulty d1"></span> Easy</td>
+          </tr>
+          <tr>
+            <td class="letter">ą</td>
+            <td>"on" (nasal, like French "on")</td>
+            <td>Before consonant: nasal O. At end of word: plain O</td>
+            <td><span class="difficulty d2"></span> Medium</td>
+          </tr>
+          <tr>
+            <td class="letter">ę</td>
+            <td>"en" (nasal) / plain "e"</td>
+            <td>At end of word, just say Italian "e". Elsewhere: nasal</td>
+            <td><span class="difficulty d2"></span> Medium</td>
+          </tr>
+          <tr>
+            <td class="letter">sz</td>
+            <td>English "sh" in "shop"</td>
+            <td>Always "sh", never two separate sounds</td>
+            <td><span class="difficulty d1"></span> Easy</td>
+          </tr>
+          <tr>
+            <td class="letter">cz</td>
+            <td>English "ch" in "church"</td>
+            <td>Same as Italian "c" before "i/e" — just harder</td>
+            <td><span class="difficulty d1"></span> Easy</td>
+          </tr>
+          <tr>
+            <td class="letter">rz / ż</td>
+            <td>French "j" (like in "jour")</td>
+            <td>Like Italian "gi" but more buzzy. Both sound identical</td>
+            <td><span class="difficulty d2"></span> Medium</td>
+          </tr>
+          <tr>
+            <td class="letter">ź / zi</td>
+            <td>Soft buzzy "zh" + "y" glide</td>
+            <td>Say Italian "gi" while smiling — softer version of ż</td>
+            <td><span class="difficulty d3"></span> Hard</td>
+          </tr>
+          <tr>
+            <td class="letter">ś / si</td>
+            <td>Soft "sh" + "y" glide</td>
+            <td>Say "sh" then add a tiny "y" — like English "she" but softer</td>
+            <td><span class="difficulty d2"></span> Medium</td>
+          </tr>
+          <tr>
+            <td class="letter">ć / ci</td>
+            <td>Soft "ch" + "y" glide</td>
+            <td>Like Italian "ci" in "ciao" — almost identical!</td>
+            <td><span class="difficulty d1"></span> Easy for Italians</td>
+          </tr>
+          <tr>
+            <td class="letter">ń / ni</td>
+            <td>Italian "gn" in "gnocchi"</td>
+            <td>You already know this! "Gnochi" = "ń" sound</td>
+            <td><span class="difficulty d1"></span> Easy for Italians</td>
+          </tr>
+          <tr>
+            <td class="letter">ch / h</td>
+            <td>German "ch" in "Bach"</td>
+            <td>Both letters sound identical — guttural, not aspirated</td>
+            <td><span class="difficulty d2"></span> Medium</td>
+          </tr>
+          <tr>
+            <td class="letter">dz</td>
+            <td>Italian "z" in "zero"</td>
+            <td>Exactly like Italian "z" — you already have this!</td>
+            <td><span class="difficulty d1"></span> Easy for Italians</td>
+          </tr>
+          <tr>
+            <td class="letter">dź / dzi</td>
+            <td>Soft "dj" + "y" glide</td>
+            <td>Like "dz" but palatalized — add a tiny "y" after</td>
+            <td><span class="difficulty d3"></span> Hard</td>
+          </tr>
+          <tr>
+            <td class="letter">dż</td>
+            <td>English "j" in "jungle"</td>
+            <td>Exactly English "j" — no problem with your English!</td>
+            <td><span class="difficulty d1"></span> Easy</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="section-divider">Week 1 Daily Schedule (15 min/day)</div>
+      <div class="day-grid">
+        <div class="day-block">
+          <div class="day-name">Day 1–2</div>
+          <ul>
+            <li>Learn ł, w, sz, cz (10 min)</li>
+            <li>Practice reading: "Warszawa, czas, szkoła" (5 min)</li>
+          </ul>
+        </div>
+        <div class="day-block">
+          <div class="day-name">Day 3–4</div>
+          <ul>
+            <li>Add ą, ę, rz/ż (10 min)</li>
+            <li>Practice: "Łódź, żaba, wąż, będę" (5 min)</li>
+          </ul>
+        </div>
+        <div class="day-block">
+          <div class="day-name">Day 5–6</div>
+          <ul>
+            <li>Add ś/si, ć/ci, ń/ni (10 min)</li>
+            <li>Practice: "Ściana, ciasto, niebo" (5 min)</li>
+          </ul>
+        </div>
+        <div class="day-block">
+          <div class="day-name">Day 7</div>
+          <ul>
+            <li>Review all sounds (5 min)</li>
+            <li>Read 5 Polish city names aloud (5 min)</li>
+            <li>Self-record and listen back (5 min)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="milestone">
+        <div class="m-icon">🎯</div>
+        <p><strong>Week 1 Goal</strong>You can correctly pronounce every individual letter and digraph. You know the stress rule: stress always falls on the <em>second-to-last syllable</em>.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHASE 2 -->
+  <div class="phase">
+    <div class="phase-header">
+      <div class="phase-number">2</div>
+      <div class="phase-title">
+        <h3>Consonant Clusters</h3>
+        <div class="meta">Week 2 · Days 8–14</div>
+      </div>
+      <div class="phase-badge">The Hard Part</div>
+    </div>
+    <div class="phase-body">
+
+      <p class="sounds-intro">This is where most learners give up — but the trick is simple: <strong>Polish clusters are just letters stacked fast, with no inserted vowels</strong>. Unlike English (where we often skip sounds), in Polish every consonant is pronounced. Slow down, say each one, then speed up.</p>
+
+      <div class="section-divider">The Famous Hard Words — Decoded</div>
+
+      <table class="sound-table">
+        <thead>
+          <tr>
+            <th>Word</th>
+            <th>Meaning</th>
+            <th>Phonetic breakdown</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="letter">szczęście</td>
+            <td>happiness</td>
+            <td>shch – en – shch – e (shCHEN-shcheh)</td>
+          </tr>
+          <tr>
+            <td class="letter">chrząszcz</td>
+            <td>beetle</td>
+            <td>kh – zh – on – shch (khZHONshch)</td>
+          </tr>
+          <tr>
+            <td class="letter">źdźbło</td>
+            <td>blade of grass</td>
+            <td>zh'd – zh'b – wo (the apostrophe = softened)</td>
+          </tr>
+          <tr>
+            <td class="letter">przepraszam</td>
+            <td>sorry / excuse me</td>
+            <td>psheh – pra – sham (pSHEH-pra-sham)</td>
+          </tr>
+          <tr>
+            <td class="letter">brzydki</td>
+            <td>ugly</td>
+            <td>bzhid – ki (BZHYd-kee)</td>
+          </tr>
+          <tr>
+            <td class="letter">strzyżenie</td>
+            <td>haircut</td>
+            <td>stshi – zhe – nie (stshiZHEH-nyeh)</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="tips">
+        <h4>✦ The Italian Speaker's Trick</h4>
+        <ul>
+          <li>In Italian, you always insert a vowel between consonants ("strano" = "est-rano" in your head). Polish does NOT do this. Fight that instinct.</li>
+          <li>Treat clusters as a single unit. "szcz" is one sound chunk, not four letters.</li>
+          <li>Say the cluster very slowly first (3 seconds), then compress it gradually over 5 repetitions.</li>
+          <li>Record yourself. Listening back reveals errors your ear misses in real time.</li>
+        </ul>
+      </div>
+
+      <div class="section-divider">Week 2 Daily Schedule (15 min/day)</div>
+      <div class="day-grid">
+        <div class="day-block">
+          <div class="day-name">Day 8–9</div>
+          <ul>
+            <li>Master "szcz" cluster alone (5 min)</li>
+            <li>Read "szczęście" 20 times, increasing speed</li>
+          </ul>
+        </div>
+        <div class="day-block">
+          <div class="day-name">Day 10–11</div>
+          <ul>
+            <li>Clusters: str-, prz-, krz- (8 min)</li>
+            <li>Read 10 words containing these</li>
+          </ul>
+        </div>
+        <div class="day-block">
+          <div class="day-name">Day 12–13</div>
+          <ul>
+            <li>Read a full paragraph from a Polish text (any topic)</li>
+            <li>Check pronunciation on Forvo.com</li>
+          </ul>
+        </div>
+        <div class="day-block">
+          <div class="day-name">Day 14</div>
+          <ul>
+            <li>Read 5 Polish tongue twisters aloud</li>
+            <li>Self-record and compare to native speaker</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="milestone">
+        <div class="m-icon">🎯</div>
+        <p><strong>Week 2 Goal</strong>You can read common Polish words including consonant clusters without stopping. A native speaker can understand you even if your accent is foreign.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHASE 3 -->
+  <div class="phase">
+    <div class="phase-header">
+      <div class="phase-number">3</div>
+      <div class="phase-title">
+        <h3>Reading Real Sentences</h3>
+        <div class="meta">Week 3 · Days 15–21</div>
+      </div>
+      <div class="phase-badge">Fluency</div>
+    </div>
+    <div class="phase-body">
+
+      <p class="sounds-intro">You now know all the rules. Week 3 is purely about <strong>volume and speed</strong>. Read as much as possible. Don't worry about meaning. Focus on rhythm, stress, and flow.</p>
+
+      <div class="section-divider">Best Practice Materials</div>
+      <div class="resources">
+        <div class="resource-card">
+          <div class="r-icon">🌐</div>
+          <h4>Forvo.com</h4>
+          <p>Native speaker recordings of any Polish word. Use to verify your pronunciation after reading.</p>
+          <span class="tag">Free</span>
+        </div>
+        <div class="resource-card">
+          <div class="r-icon">📺</div>
+          <h4>Polish News (TVN24)</h4>
+          <p>Read article headlines aloud, then listen to how the anchor reads them. Great for sentence rhythm.</p>
+          <span class="tag">Free</span>
+        </div>
+        <div class="resource-card">
+          <div class="r-icon">🎙️</div>
+          <h4>Google Translate TTS</h4>
+          <p>Type any text, listen to the pronunciation, then try to imitate it. Fast feedback loop.</p>
+          <span class="tag">Free</span>
+        </div>
+        <div class="resource-card">
+          <div class="r-icon">📖</div>
+          <h4>Polish Wikipedia</h4>
+          <p>Pick any topic you know well (football, cooking, history) and read the article aloud. Familiar content = less cognitive load.</p>
+          <span class="tag">Free</span>
+        </div>
+        <div class="resource-card">
+          <div class="r-icon">📱</div>
+          <h4>Speechling App</h4>
+          <p>Records you and compares to native speaker. Great for accent correction without a tutor.</p>
+          <span class="tag">Freemium</span>
+        </div>
+        <div class="resource-card">
+          <div class="r-icon">🎵</div>
+          <h4>Polish Song Lyrics</h4>
+          <p>Find a Polish song you like, print the lyrics, read along. Music makes pronunciation intuitive.</p>
+          <span class="tag">Free</span>
+        </div>
+      </div>
+
+      <div class="section-divider">Week 3 Daily Schedule (15 min/day)</div>
+      <div class="day-grid">
+        <div class="day-block">
+          <div class="day-name">Day 15–17</div>
+          <ul>
+            <li>Read 1 short Polish news headline (3 sentences) aloud</li>
+            <li>Listen to TTS version, compare</li>
+            <li>Repeat 3x until fluent</li>
+          </ul>
+        </div>
+        <div class="day-block">
+          <div class="day-name">Day 18–19</div>
+          <ul>
+            <li>Read a Polish poem or song lyrics aloud</li>
+            <li>Focus on rhythm and stress pattern</li>
+          </ul>
+        </div>
+        <div class="day-block">
+          <div class="day-name">Day 20–21</div>
+          <ul>
+            <li>Read a 10-sentence paragraph without preparation</li>
+            <li>Record yourself, listen back critically</li>
+            <li>Identify 2 sounds still needing work</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="milestone">
+        <div class="m-icon">🎯</div>
+        <p><strong>Week 3 Goal</strong>You can read an unseen Polish sentence at normal speed on the first attempt. A native speaker listening would understand the meaning even with a foreign accent.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHASE 4 -->
+  <div class="phase">
+    <div class="phase-header">
+      <div class="phase-number">4</div>
+      <div class="phase-title">
+        <h3>Polish & Performance</h3>
+        <div class="meta">Week 4 · Days 22–28</div>
+      </div>
+      <div class="phase-badge">Refinement</div>
+    </div>
+    <div class="phase-body">
+
+      <p class="sounds-intro">Week 4 is about <strong>reducing your Italian accent</strong> — not eliminating it (that's impossible in 4 weeks), but making it less intrusive. Focus on the sounds where Italians consistently make errors.</p>
+
+      <div class="section-divider">The Most Common Italian Mistakes in Polish</div>
+
+      <table class="sound-table">
+        <thead>
+          <tr>
+            <th>Mistake</th>
+            <th>What Italians do</th>
+            <th>What Polish needs</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="letter">ł</td>
+            <td>Say it like Italian "l"</td>
+            <td>Must be English "W" — "Łódź" ≠ "Lodz"</td>
+          </tr>
+          <tr>
+            <td class="letter">w</td>
+            <td>Say it like English "W"</td>
+            <td>Must be Italian/Spanish "V"</td>
+          </tr>
+          <tr>
+            <td class="letter">Nasal vowels</td>
+            <td>Skip the nasal quality</td>
+            <td>ą and ę must have a nasal resonance before consonants</td>
+          </tr>
+          <tr>
+            <td class="letter">r</td>
+            <td>Italian rolled R is actually good here!</td>
+            <td>Polish R is similar to Italian R — advantage!</td>
+          </tr>
+          <tr>
+            <td class="letter">Stress</td>
+            <td>Stress first syllable (Italian habit)</td>
+            <td>Stress second-to-last syllable. Always.</td>
+          </tr>
+          <tr>
+            <td class="letter">Clusters</td>
+            <td>Insert phantom vowels: "e-szcze" instead of "szcze"</td>
+            <td>Compress. No filler vowels. Ever.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="section-divider">Week 4 Daily Schedule (15 min/day)</div>
+      <div class="day-grid">
+        <div class="day-block">
+          <div class="day-name">Day 22–24</div>
+          <ul>
+            <li>Drill only your 2 weakest sounds (10 min)</li>
+            <li>Read 5 sentences containing those sounds</li>
+          </ul>
+        </div>
+        <div class="day-block">
+          <div class="day-name">Day 25–26</div>
+          <ul>
+            <li>Read a 20-sentence text without stopping</li>
+            <li>Time yourself — aim for natural pace</li>
+          </ul>
+        </div>
+        <div class="day-block">
+          <div class="day-name">Day 27</div>
+          <ul>
+            <li>Final challenge: read a Polish weather forecast aloud</li>
+            <li>Record it</li>
+          </ul>
+        </div>
+        <div class="day-block">
+          <div class="day-name">Day 28</div>
+          <ul>
+            <li>Share your recording with a Polish speaker (HelloTalk / Tandem app)</li>
+            <li>Ask for intelligibility feedback only</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="milestone">
+        <div class="m-icon">🏆</div>
+        <p><strong>Final Goal — Day 28</strong>You can read any written Polish text aloud, with a foreign accent, but with sufficient clarity that a native Polish speaker understands every word. Mission accomplished.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- BONUS TIPS -->
+  <div class="tips" style="border-color: var(--border); background: white;">
+    <h4>✦ Bonus — Leverage Your Italian</h4>
+    <ul>
+      <li><strong>Your R is an asset.</strong> Polish R is rolled/trilled — exactly like Italian. Most English speakers struggle here; you don't.</li>
+      <li><strong>Your vowels are pure.</strong> Italian vowels (a, e, i, o, u) are identical to Polish ones. English speakers diphthongize everything — you don't.</li>
+      <li><strong>ć and ci sound like Italian "ci"</strong> — as in "ciao". You've been saying this sound your whole life.</li>
+      <li><strong>ń sounds like Italian "gn"</strong> — as in "gnocchi". Another free sound.</li>
+      <li><strong>dz sounds like Italian "z"</strong> — as in "zero" or "zaino". Already in your toolkit.</li>
+      <li><strong>Stress is your enemy.</strong> Italian stresses vary wildly. Polish stress is fixed on syllable 2 from end — actually simpler. Reprogram this consciously from Day 1.</li>
+    </ul>
+  </div>
+
+</main>
+
+<footer>
+  Polish Reading Plan · Italian + English Speaker · 4 Weeks · <span>No grammar required</span>
+</footer>
+
+</body>
+</html>
